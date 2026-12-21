@@ -1,0 +1,3 @@
+[workspace]
+members = ["crates/switchpilot-core"]
+resolver = "2"
