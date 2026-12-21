@@ -4,6 +4,22 @@ use std::convert::Infallible;
 pub enum Button {
     A,
     B,
+    X,
+    Y,
+    L,
+    R,
+    ZL,
+    ZR,
+    Plus,
+    Minus,
+    Home,
+    Capture,
+    LStick,
+    RStick,
+    DpadUp,
+    DpadDown,
+    DpadLeft,
+    DpadRight,
 }
 
 pub trait Controller {
@@ -46,6 +62,39 @@ mod tests {
         controller.press(Button::A)?;
 
         assert_eq!(recorder.presses(), &[Button::A, Button::B, Button::A]);
+        Ok(())
+    }
+
+    #[test]
+    fn records_all_buttons_and_repeated_direction_in_order() -> Result<(), Infallible> {
+        let expected = [
+            Button::A,
+            Button::B,
+            Button::X,
+            Button::Y,
+            Button::L,
+            Button::R,
+            Button::ZL,
+            Button::ZR,
+            Button::Plus,
+            Button::Minus,
+            Button::Home,
+            Button::Capture,
+            Button::LStick,
+            Button::RStick,
+            Button::DpadUp,
+            Button::DpadDown,
+            Button::DpadLeft,
+            Button::DpadRight,
+            Button::DpadRight,
+        ];
+        let mut recorder = RecordingController::default();
+        let controller: &mut dyn Controller<Error = Infallible> = &mut recorder;
+        for button in expected {
+            controller.press(button)?;
+        }
+
+        assert_eq!(recorder.presses(), &expected);
         Ok(())
     }
 }
